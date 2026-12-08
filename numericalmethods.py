@@ -4,6 +4,7 @@ from scipy.optimize import newton, bisect
 from scipy.linalg import lu_factor, lu_solve, solve, solve_triangular
 from scipy.interpolate import lagrange
 
+
 # region LU
 
 def user_lu(A: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -52,7 +53,7 @@ def my_lu(A_in: np.ndarray, b_in: np.ndarray) -> np.ndarray:
         x[i] = (y[i] - np.dot(U[i, i + 1:N], x[i + 1:N])) / U[i, i]
 
     return x
-#endregion
+# endregion
 
 
 # region GAUSS
@@ -103,6 +104,7 @@ def my_gauss(A_in: np.ndarray, b_in: np.ndarray) -> np.ndarray:
 
 
 # region GAUSS-SEIDEL
+
 def user_gauss_seidel(
     A: np.ndarray,
     b: np.ndarray,
@@ -157,6 +159,7 @@ def my_gauss_seidel(
 
 
 # region JACOBI
+
 def user_jacobi(
     A: np.ndarray,
     b: np.ndarray,
@@ -207,11 +210,13 @@ def my_jacobi(
     raise RuntimeError(f"Jacobi no convergió tras {max_iter} iteraciones.")
 # endregion
 
+
 # region LINEAL REGRESSION
 
 def user_regresion_lineal(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
     m, n = np.polyfit(x, y, 1)
     return float(m), float(n)
+
 
 def my_regresion_lineal(x, y) -> tuple[float, float]:
     N = len(x)
@@ -235,11 +240,12 @@ def my_regresion_lineal(x, y) -> tuple[float, float]:
 
 # region LAGRANGE INTERPOLATION
 
-def user_lagrange(x_data, y_data, x_eval: float) -> float:
+def user_lagrange(x_data, y_data, x_eval):
     polinomio = lagrange(x_data, y_data)
-    return float(polinomio(x_eval))
+    return polinomio(x_eval)
 
-def my_lagrange(x_data, y_data, x_eval: float) -> float:
+
+def my_lagrange(x_data, y_data, x_eval):
     n = len(x_data)
     resultado = 0.0
 
@@ -250,21 +256,24 @@ def my_lagrange(x_data, y_data, x_eval: float) -> float:
                 L_j = L_j * (x_eval - x_data[i]) / (x_data[j] - x_data[i])
         resultado = resultado + y_data[j] * L_j
 
-    return float(resultado)
+    return resultado
 # endregion
 
 
 # region VANDERMONDE INTERPOLATION
+
 def user_vandermonde(x_data, y_data, x_eval: float) -> float:
     V = np.vander(x_data, increasing=True)
     coeficientes = solve(V, y_data)
     return float(np.polyval(coeficientes[::-1], x_eval))
+
 
 def my_polyval(coeficientes, x_eval: float) -> float:
     resultado = 0.0
     for k in range(len(coeficientes)):
         resultado += coeficientes[k] * (x_eval ** k)
     return float(resultado)
+
 
 def my_vandermonde(x_data, y_data, x_eval: float) -> float:
     n = len(x_data)
@@ -277,10 +286,12 @@ def my_vandermonde(x_data, y_data, x_eval: float) -> float:
     return my_polyval(coeficientes, x_eval)
 # endregion
 
+
 # region DERIVATIVE
 
 def user_derivar(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     return np.gradient(f, t)
+
 
 def my_derivar(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     t = np.asarray(t, dtype=float)
@@ -306,10 +317,12 @@ def my_derivar(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     return df_dt
 # endregion
 
+
 # region TRAPEZOID
 
 def user_trapezoid(x: np.ndarray, y: np.ndarray) -> float:
     return float(trapezoid(y, x=x))
+
 
 def my_trapezoid(x: np.ndarray, y: np.ndarray) -> float:
     N = len(x)
@@ -322,6 +335,7 @@ def my_trapezoid(x: np.ndarray, y: np.ndarray) -> float:
 
 def user_simpson(x: np.ndarray, y: np.ndarray) -> float:
     return float(simpson(y, x=x))
+
 
 def my_simpson(x: np.ndarray, y: np.ndarray) -> float:
     N = len(x) - 1
@@ -337,9 +351,11 @@ def my_simpson(x: np.ndarray, y: np.ndarray) -> float:
 def user_newton(f, x0: float, tol: float = 1e-10) -> float:
     return float(newton(f, x0, tol=tol))
 
+
 def my_derivative(f, x):
     h = 1e-3
-    return (f(x+h) - f(x-h)) / (2*h)
+    return (f(x + h) - f(x - h)) / (2 * h)
+
 
 def my_newton(f, x0: float, tol: float = 1e-10, max_iter: int = 100) -> float:
     n_iter = 0
@@ -356,11 +372,12 @@ def my_newton(f, x0: float, tol: float = 1e-10, max_iter: int = 100) -> float:
 # region BISECTION METHOD
 
 def user_bisect(f, a: float, b: float, tol: float = 1e-10) -> float:
-    return float(bisect(f, a, b, xtol = tol))
+    return float(bisect(f, a, b, xtol=tol))
+
 
 def my_bisect(f, a: float, b: float, tol: float = 1e-10) -> float:
     if f(a) * f(b) > 0:
-        raise ValueError ("La funcion no cambia de signo en [a,b]")
+        raise ValueError("La funcion no cambia de signo en [a,b]")
     x1, x2 = float(a), float(b)
     while abs(x2 - x1) > tol:
         xm = 0.5 * (x1 + x2)
