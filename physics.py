@@ -50,6 +50,22 @@ def calcular_densidad_apogeo(
 # endregion
 
 
+# region KINEMATICS
+
+# region KINEMATICS (APARTADO 4)
+
+def calcular_cinematica(
+    t: np.ndarray = t_tel, x: np.ndarray = x_tel, y: np.ndarray = y_tel
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Calcula vx, vy y el módulo de velocidad v(t) a partir de la telemetría del radar."""
+    vx = my_derivar(t, x)
+    vy = my_derivar(t, y)
+    v = np.sqrt(vx**2 + vy**2)
+
+    print(f"Velocidad inicial: {v[0]:.2f} m/s | Velocidad mínima (apogeo): {np.min(v):.2f} m/s")
+    return t, vx, vy, v
+# endregion
+
 # region W_DRAG
 
 def calcular_trabajo_drag(t: np.ndarray, v: np.ndarray, rho_media: float, Cd_A: float) -> float:

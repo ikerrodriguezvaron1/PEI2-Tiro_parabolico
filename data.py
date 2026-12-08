@@ -57,10 +57,11 @@ y_tel = np.array([
 # endregion
 
 
-# region APARTADO 5: ENERGÍA DISIPADA POR ROZAMIENTO (ENTRADAS PENDIENTES DE AP. 2-4)
+# region APARTADO 5: ENERGÍA DISIPADA POR ROZAMIENTO
 
 # Todos los datos para este apartado se extraen mediante cálculos dentro de physics.py
 # endregion
+
 
 # region APARTADO 6: PREDICCIÓN DE IMPACTO (MODELO ANALÍTICO PARA t > 5 s)
 
@@ -71,8 +72,7 @@ v_caida = 35.0       # Velocidad límite estacionaria de descenso [m/s]
 amp_freno = 150.0    # Amplitud del término transitorio de frenado [m]
 k_freno = 0.2        # Coeficiente de amortiguamiento aerodinámico [s⁻¹]
 
-# Semilla inicial justificada físicamente: en t = 5 s está a y(5) = 250 m;
-# bajando a ~35 m/s tarda ~7 s adicionales en tocar suelo (5 + 250/35 ≈ 12 s)
-t0_impacto = 12.0    # Semilla inicial para Newton-Raphson [s]
+# Instante inicial justificada físicamente: en t = 5 s está a y(5) = 250 m; bajando a ~35 m/s tarda ~7 s adicionales en tocar suelo (5 + 250/35 ≈ 12 s)
+t0_impacto = 12.0    # Instante inicial para Newton-Raphson [s]
 intervalo_biseccion = (5.0, 25.0)  # Intervalo [a, b] donde y(a) > 0 e y(b) < 0 [s]
 # endregion

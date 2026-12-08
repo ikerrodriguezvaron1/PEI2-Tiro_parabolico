@@ -277,6 +277,35 @@ def my_vandermonde(x_data, y_data, x_eval: float) -> float:
     return my_polyval(coeficientes, x_eval)
 # endregion
 
+# region DERIVATIVE
+
+def user_derivar(t: np.ndarray, f: np.ndarray) -> np.ndarray:
+    return np.gradient(f, t)
+
+def my_derivar(t: np.ndarray, f: np.ndarray) -> np.ndarray:
+    t = np.asarray(t, dtype=float)
+    f = np.asarray(f, dtype=float)
+
+    if t.shape != f.shape:
+        raise ValueError("Los arrays 't' y 'f' deben tener exactamente el mismo tamaño.")
+    if t.size < 2:
+        raise ValueError("Se necesitan al menos 2 puntos para calcular la derivada.")
+
+    df_dt = np.zeros_like(f, dtype=float)
+
+    # Extremo inicial (diferencia adelantada)
+    df_dt[0] = (f[1] - f[0]) / (t[1] - t[0])
+
+    # Puntos interiores (diferencia centrada vectorizada)
+    if len(t) > 2:
+        df_dt[1:-1] = (f[2:] - f[:-2]) / (t[2:] - t[:-2])
+
+    # Extremo final (diferencia atrasada)
+    df_dt[-1] = (f[-1] - f[-2]) / (t[-1] - t[-2])
+
+    return df_dt
+# endregion
+
 # region TRAPEZOID
 
 def user_trapezoid(x: np.ndarray, y: np.ndarray) -> float:
