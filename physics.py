@@ -1,15 +1,65 @@
 import numpy as np
-from data import rho_media, Cd_A, v, t
-from numericalmethods import user_trapezoid, my_trapezoid, user_simpson, my_simpson         #intregration methods
-from numericalmethods import user_newton, my_newton, user_bisect, my_bisect                 #zeros methods
+from data import *
+from numericalmethods import *
+
+# region PLATFORM CALIBRATION
+
+def calibrar_acelerometro(M: np.ndarray = M_calib, V: np.ndarray = V_medido) -> np.ndarray:
+    """
+    Desacopla las lecturas del acelerómetro triaxial resolviendo M * a = V.
+    Devuelve el vector de aceleración real inicial en m/s².
+    """
+    a_inicial = user_gauss(M, V)
+
+    print(
+        f"[Ap. 1] Aceleración inicial: ax = {a_inicial[0]:.2f} m/s², "
+        f"ay = {a_inicial[1]:.2f} m/s², az = {a_inicial[2]:.2f} m/s² "
+        f"(empuje principal en eje vertical Z)."
+    )
+    return a_inicial
+#endregion
+
+# region AERODYNAMIC CHARACTERIZATION
+
+def calcular_Cd_A(q: np.ndarray = q_tunel, F_drag: np.ndarray = F_drag_tunel) -> tuple[float, float]:
+    """Obtiene el parámetro aerodinámico Cd·A (pendiente) y el residuo en origen a partir del túnel de viento."""
+    Cd_A, offset = my_regresion_lineal(q, F_drag)
+    print(f"Cd * A = {Cd_A} m² (ordenada en origen = {offset} N)")
+    return Cd_A, offset
+# endregion
+
+# region ATMOSPHERIC_INTERPOLATION
+
+def calcular_densidad_apogeo(
+    altitudes_isa=altitudes_isa, densidades_isa=densidades_isa, y_tel=y_tel
+):
+    h_apogeo = float(np.max(y_tel))
+    rho_apogeo = float(my_lagrange(altitudes_isa, densidades_isa, h_apogeo))
+
+    h_malla = np.linspace(np.min(altitudes_isa), np.max(altitudes_isa), 200)
+    rho_curva = my_lagrange(altitudes_isa, densidades_isa, h_malla)
+
+    print(f"Altitud de apogeo detectada: {h_apogeo:.2f} m")
+    print(f"Densidad interpolada (Lagrange): {rho_apogeo:.6f} kg/m^3")
+    print(
+        f"A {h_apogeo:.1f} m de altitud, la densidad del aire ({rho_apogeo:.4f} kg/m^3) "
+        f"es menor que a nivel del mar ({densidades_isa[0]} kg/m^3), reduciendo la resistencia aerodinámica."
+    )
+
+    return h_apogeo, rho_apogeo, h_malla, rho_curva
+# endregion
+
 
 # region W_DRAG
 
-F_D = 0.5 * rho_media * Cd_A * (v**2)
-P_drag = F_D * v
-W_drag = my_simpson(t,P_drag)
+def calcular_trabajo_drag(t: np.ndarray, v: np.ndarray, rho_media: float, Cd_A: float) -> float:
+    """Calcula el trabajo disipado por rozamiento aerodinámico W_drag en Julios (J)."""
+    F_D = 0.5 * rho_media * Cd_A * (v ** 2)
+    P_drag = F_D * v
+    W_drag = my_simpson(t, P_drag)  # O user_simpson(t, P_drag)
 
-print("W_drag = {W_drag} J")
+    print(f"W_drag = {W_drag} J")
+    return float(W_drag)
 # endregion
 
 
