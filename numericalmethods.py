@@ -299,20 +299,20 @@ def my_derivar(t: np.ndarray, f: np.ndarray) -> np.ndarray:
 
     if t.shape != f.shape:
         raise ValueError("Los arrays 't' y 'f' deben tener exactamente el mismo tamaño.")
-    if t.size < 2:
+    if t.size < 3:
         raise ValueError("Se necesitan al menos 2 puntos para calcular la derivada.")
 
     df_dt = np.zeros_like(f, dtype=float)
+    dt = t[1] - t[0]
 
-    # Extremo inicial (diferencia adelantada)
-    df_dt[0] = (f[1] - f[0]) / (t[1] - t[0])
+    # Extremo inicial (diferencia adelantada de 2.º orden)
+    df_dt[0] = (-3.0 * f[0] + 4.0 * f[1] - f[2]) / (2.0 * dt)
 
-    # Puntos interiores (diferencia centrada vectorizada)
-    if len(t) > 2:
-        df_dt[1:-1] = (f[2:] - f[:-2]) / (t[2:] - t[:-2])
+    # Puntos interiores (diferencia centrada de 2.º orden)
+    df_dt[1:-1] = (f[2:] - f[:-2]) / (t[2:] - t[:-2])
 
-    # Extremo final (diferencia atrasada)
-    df_dt[-1] = (f[-1] - f[-2]) / (t[-1] - t[-2])
+    # Extremo final (diferencia atrasada de 2.º orden)
+    df_dt[-1] = (3.0 * f[-1] - 4.0 * f[-2] + f[-3]) / (2.0 * dt)
 
     return df_dt
 # endregion
