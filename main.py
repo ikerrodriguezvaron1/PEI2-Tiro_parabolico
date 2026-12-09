@@ -1,3 +1,3 @@
-from gui import launch_dashboard
+from gui import lanzar_dashboard
 
-launch_dashboard()
+lanzar_dashboard()
