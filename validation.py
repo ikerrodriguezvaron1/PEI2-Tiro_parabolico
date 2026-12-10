@@ -84,6 +84,4 @@ def validar_mision_icaro() -> None:
         print("  AVISO: Algún método presenta discrepancias. Revisar salida superior.")
     print("=" * 72)
 
-
-if __name__ == "__main__":
-    validar_mision_icaro()
+validar_mision_icaro()
