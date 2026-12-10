@@ -56,7 +56,7 @@ def lanzar_dashboard() -> None:
 
         if seleccion.startswith("1."):
             a = datos["a_inicial"]
-            barras = ax.bar(["Eje X", "Eje Y", "Eje Z"], a, color=["#2b5c8f", "#388e3c", "#d95f02"], width=0.5)
+            barras = ax.bar(["Eje X", "Eje Y", "Eje Z"], a, color=["#001f41", "#0600b7", "#4079ff"], width=0.5)
             ax.axhline(0, color="black", linewidth=0.8)
             ax.set_title("Apartado 1: Calibración del Acelerómetro Triaxial")
             ax.set_ylabel("Aceleración real ($m/s^2$)")
@@ -99,7 +99,7 @@ def lanzar_dashboard() -> None:
             rho_apogeo = datos["rho_apogeo"]
 
             ax.plot(altitudes_isa, densidades_isa, "o-", color="#2b5c8f", label="Tabla Atmósfera Estándar (ISA)")
-            ax.scatter([h_apogeo], [rho_apogeo], color="red", s=80, zorder=6, label=f"Apogeo ({h_apogeo:.0f} m)")
+            ax.scatter([h_apogeo], [rho_apogeo], color="#d95f02", s=80, zorder=6, label=f"Apogeo ({h_apogeo:.0f} m)")
             ax.set_title("Apartado 3: Interpolación de Densidad Atmosférica (ISA)")
             ax.set_xlabel("Altitud $h$ ($m$)")
             ax.set_ylabel("Densidad del aire $\\rho$ ($kg/m^3$)")
@@ -160,7 +160,7 @@ def lanzar_dashboard() -> None:
 
             ax.plot(t_curva, altura_dinamica(t_curva), color="#2b5c8f", linewidth=2, label="Trayectoria final $y(t)$")
             ax.axhline(0.0, color="black", linewidth=1, linestyle="-.")
-            ax.scatter([t_imp], [0.0], color="red", s=80, zorder=6, label=f"Impacto: $t = {t_imp:.3f}$ s")
+            ax.scatter([t_imp], [0.0], color="#d95f02", s=80, zorder=6, label=f"Impacto: $t = {t_imp:.3f}$ s")
             ax.set_ylim(-50, 280)
             ax.set_title("Apartado 6: Predicción de Impacto (Newton-Raphson Interactivo)")
             ax.set_xlabel("Tiempo desde el lanzamiento $t$ ($s$)")

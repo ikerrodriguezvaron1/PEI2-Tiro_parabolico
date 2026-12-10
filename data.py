@@ -11,7 +11,7 @@ M_calib = np.array([
 ], dtype=float)
 
 # Vector de aceleraciones/lecturas medidas en los ejes (X, Y, Z) [m/s²]
-V_medido = np.array([15.2, 4.5, 98.1], dtype=float)
+V_medido = np.array([15.2, -4.5, 98.1], dtype=float)
 # endregion
 
 
