@@ -124,7 +124,7 @@ def lanzar_dashboard() -> None:
             ax.legend(loc="upper right")
 
             texto = (
-                f"Velocidad inicial: {v[0]:.2f} m/s | Mínima (t=5.0 s): {np.min(v):.2f} m/s\n"
+                f"Velocidad inicial: {v[0]:.2f} m/s | Apogeo (t=4.5 s): {np.min(v):.2f} m/s\n"
                 f"Interpretación: vy se anula en el apogeo (t=4.5 s) y se invierte al caer,\n"
                 f"mientras vx decae continuamente por efecto del arrastre aerodinámico."
             )
